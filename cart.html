@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>Sweet Crumbs Bakery | Cart</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
+ </head>
+ <body data-page="cart">
+  <div class="announcement">BAKED FRESH, MADE WITH LOVE <span>✦</span> A LITTLE SWEETNESS IN EVERY BITE</div>
+  <header class="header">
+   <a class="logo" href="index.html"><span class="logo-mark">✳</span>our bakery<span class="logo-dot">.</span></a>
+   <button aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" class="mobile-menu" type="button">☰</button>
+   <nav id="nav">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Our Menu</a>
+    <a href="custom.html">Custom Cakes</a>
+    <a href="about.html">Our Story</a>
+    <a href="contact.html">Contact</a>
+    <a href="cart.html">Cart</a>
+    <a href="account.php">My account</a>
+    <a href="orders.php">Orders</a>
+   </nav>
+   <a aria-label="Go to shopping cart" class="cart-trigger" href="cart.html" id="open-cart">Bag <span id="cart-count">0</span></a>
+  </header>
+  <main>
+   <aside aria-hidden="false" aria-label="Shopping cart" class="cart-panel open" id="cart-panel">
+    <div class="cart-header">
+     <div><div class="eyebrow">YOUR SWEET SELECTION</div><h2>Your bag <span>♡</span></h2></div>
+     <button aria-label="Close cart" id="close-cart">×</button>
+    </div>
+    <div class="cart-items" id="cart-items" data-cakes></div>
+    <div class="cart-bottom">
+     <div class="subtotal"><span>Subtotal</span><strong id="subtotal">0 EGP</strong></div>
+     <p>Pay by card (test gateway) or cash.</p>
+     <button class="btn dark checkout" id="checkout-button" type="button">Checkout</button>
+     <form id="checkout-form" class="checkout-form" hidden>
+      <h3>Complete your order</h3>
+      <label>Payment <select name="payment_method"><option value="Card">Card</option><option value="Cash">Cash</option></select></label>
+      <label>Full name <input name="customer_name" type="text" required maxlength="100" autocomplete="name"></label>
+      <label>Email address <input name="email" type="email" maxlength="255" autocomplete="email"></label>
+      <label>Phone number <input name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
+      <label>Delivery or pickup <select name="delivery_method" required><option value="">Choose one</option><option value="Delivery">Delivery</option><option value="Pickup">Pickup</option></select></label>
+      <label id="delivery-address-label" hidden>Delivery address <input name="delivery_address" type="text" maxlength="255" autocomplete="street-address"></label>
+      <button class="btn dark checkout" type="submit" id="place-order-button">Place Order</button>
+      <p id="checkout-feedback" class="feedback" role="status"></p>
+     </form>
+     <button class="clear-cart" id="clear-cart">Clear bag</button>
+    </div>
+   </aside>
+  </main>
+  <footer>
+   <a class="logo" href="index.html"><span class="logo-mark">✳</span>our bakery<span class="logo-dot">.</span></a>
+   <p>Little moments. Big happiness. ♡</p>
+   <small>© 2026 Our Bakery — Phase 3 student project.</small>
+  </footer>
+  <div class="overlay" hidden="" id="overlay"></div>
+  <div aria-live="polite" class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+  <script src="cakes.js"></script>
+ </body>
+</html>
